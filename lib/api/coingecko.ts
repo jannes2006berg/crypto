@@ -1,0 +1,7 @@
+import type { CoinMarket } from '@/types/crypto';
+const API = 'https://api.coingecko.com/api/v3';
+export const DEFAULT_IDS = ['bitcoin', 'ethereum', 'solana'];
+const SYMBOL_TO_ID: Record<string,string> = { BTC:'bitcoin', ETH:'ethereum', SOL:'solana', BNB:'binancecoin', XRP:'ripple', ADA:'cardano', DOGE:'dogecoin', AVAX:'avalanche-2', DOT:'polkadot', LINK:'chainlink', MATIC:'matic-network', TON:'the-open-network' };
+export function resolveCoinId(input: string) { const key = input.trim().toUpperCase(); return SYMBOL_TO_ID[key] ?? input.trim().toLowerCase(); }
+export async function fetchMarkets(ids: string[]): Promise<CoinMarket[]> { if (!ids.length) return []; const params = new URLSearchParams({ vs_currency:'usd', ids:Array.from(new Set(ids)).join(','), order:'market_cap_desc', per_page:'100', page:'1', sparkline:'true', price_change_percentage:'24h' }); const res = await fetch(`${API}/coins/markets?${params}`, { next: { revalidate: 45 } }); if (!res.ok) throw new Error(`CoinGecko error ${res.status}`); return res.json(); }
+export async function fetchCoinHistory(id: string, days = 30) { const res = await fetch(`${API}/coins/${id}/market_chart?vs_currency=usd&days=${days}&interval=daily`, { next: { revalidate: 300 } }); if (!res.ok) throw new Error(`History error ${res.status}`); const data: { prices: [number, number][] } = await res.json(); return data.prices.map(([time, value]) => ({ name: new Date(time).toLocaleDateString('en-US', { month:'short', day:'numeric' }), value })); }

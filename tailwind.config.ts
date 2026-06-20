@@ -1,0 +1,3 @@
+import type { Config } from 'tailwindcss';
+const config: Config = { content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'], theme: { extend: { colors: { ink: '#050711', panel: 'rgba(13, 18, 35, 0.72)', neon: { cyan: '#35f0ff', violet: '#8b5cf6', green: '#2df8a3', red: '#ff5573' } }, boxShadow: { glow: '0 0 32px rgba(53,240,255,.18)', violet: '0 0 36px rgba(139,92,246,.24)' }, backgroundImage: { 'radial-grid': 'radial-gradient(circle at top left, rgba(53,240,255,.18), transparent 28%), radial-gradient(circle at top right, rgba(139,92,246,.16), transparent 26%)' } } }, plugins: [] };
+export default config;

@@ -1,0 +1,5 @@
+'use client';
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import type { ChartPoint } from '@/types/crypto';
+import { usd } from '@/lib/portfolio';
+export function PortfolioChart({ data }: { data: ChartPoint[] }) { return <div className="glass h-80 rounded-3xl p-5"><div className="mb-4"><p className="text-sm text-slate-400">Portfolio growth</p><h2 className="text-xl font-semibold">7-day equity curve</h2></div><ResponsiveContainer width="100%" height="78%"><AreaChart data={data}><defs><linearGradient id="equity" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#35f0ff" stopOpacity={0.45}/><stop offset="95%" stopColor="#35f0ff" stopOpacity={0}/></linearGradient></defs><XAxis dataKey="name" stroke="#64748b" tickLine={false}/><YAxis hide domain={['dataMin','dataMax']}/><Tooltip contentStyle={{background:'#0b1020',border:'1px solid rgba(255,255,255,.12)',borderRadius:16}} formatter={(v)=>usd.format(Number(v))}/><Area type="monotone" dataKey="value" stroke="#35f0ff" strokeWidth={3} fill="url(#equity)" /></AreaChart></ResponsiveContainer></div> }
