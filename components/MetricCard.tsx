@@ -1,0 +1,2 @@
+import clsx from 'clsx';
+export function MetricCard({ label, value, delta, positive=true }: { label:string; value:string; delta?:string; positive?:boolean }) { return <div className="glass rounded-3xl p-5"><p className="text-sm text-slate-400">{label}</p><div className="mt-3 flex items-end justify-between gap-4"><strong className="text-2xl font-semibold md:text-3xl">{value}</strong>{delta && <span className={clsx('rounded-full px-3 py-1 text-xs font-medium', positive ? 'bg-emerald-400/10 text-neon-green' : 'bg-rose-400/10 text-neon-red')}>{delta}</span>}</div></div> }

@@ -1,0 +1,8 @@
+'use client';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { Trash2 } from 'lucide-react';
+import type { PortfolioComputedAsset } from '@/types/crypto';
+import { pct, usd } from '@/lib/portfolio';
+import { usePortfolioStore } from '@/store/portfolio';
+export function AssetTable({ assets, editable=false }: { assets: PortfolioComputedAsset[]; editable?: boolean }) { const removeAsset = usePortfolioStore((s)=>s.removeAsset); return <div className="glass overflow-hidden rounded-3xl"><div className="grid grid-cols-5 border-b border-white/10 px-5 py-3 text-xs uppercase tracking-wider text-slate-500"><span>Asset</span><span>Holdings</span><span>Price</span><span>P/L</span><span className="text-right">Value</span></div>{assets.map((a)=><motion.div layout initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} key={a.id} className="grid grid-cols-5 items-center border-b border-white/5 px-5 py-4 last:border-0"><Link href={`/assets/${a.coingeckoId}`} className="font-semibold hover:text-neon-cyan">{a.symbol}<p className="text-xs font-normal text-slate-500">{a.name}</p></Link><span>{a.amount}</span><span>{usd.format(a.market?.current_price ?? a.purchasePrice)}<p className="text-xs text-slate-500">24h {pct.format(a.dailyChangePercent)}</p></span><span className={a.pnl >= 0 ? 'text-neon-green' : 'text-neon-red'}>{usd.format(a.pnl)}<p className="text-xs">{pct.format(a.pnlPercent)}</p></span><span className="flex items-center justify-end gap-3 text-right font-semibold">{usd.format(a.currentValue)}{editable && <button aria-label="Remove asset" onClick={()=>removeAsset(a.id)} className="rounded-xl p-2 text-slate-500 hover:bg-rose-400/10 hover:text-neon-red"><Trash2 size={16}/></button>}</span></motion.div>)}</div> }

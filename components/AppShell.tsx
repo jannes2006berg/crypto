@@ -1,0 +1,8 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { BarChart3, BriefcaseBusiness, Wallet2 } from 'lucide-react';
+import clsx from 'clsx';
+const nav = [{ href:'/', label:'Dashboard', icon:BarChart3 }, { href:'/portfolio', label:'Portfolio', icon:BriefcaseBusiness }];
+export function AppShell({ children }: { children: React.ReactNode }) { const path = usePathname(); return <main className="min-h-screen bg-ink bg-radial-grid px-4 py-6 text-slate-100 md:px-8"><div className="mx-auto max-w-7xl"><header className="mb-8 flex flex-col gap-4 rounded-3xl glass p-4 md:flex-row md:items-center md:justify-between"><Link href="/" className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-cyan-400/10 shadow-glow"><Wallet2 className="text-neon-cyan" /></span><div><p className="text-xs uppercase tracking-[.35em] text-cyan-200/70">NeonVault</p><h1 className="text-xl font-semibold neon-text">Crypto Portfolio</h1></div></Link><nav className="flex gap-2">{nav.map((item)=>{const Icon=item.icon; const active = item.href==='/' ? path==='/' : path.startsWith(item.href); return <Link key={item.href} href={item.href} className={clsx('flex items-center gap-2 rounded-2xl px-4 py-2 text-sm transition', active ? 'bg-white/12 text-white shadow-glow' : 'text-slate-400 hover:bg-white/[0.08] hover:text-white')}><Icon size={16}/>{item.label}</Link>})}</nav></header><motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.45}}>{children}</motion.div></div></main> }
